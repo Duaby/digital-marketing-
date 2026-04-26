@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ไข่เจียว — Khai Jiao Omelet Stall</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yolk: #F5A623;
+    --sizzle: #E8471A;
+    --char: #1A1209;
+    --cream: #FDF6E3;
+    --smoke: #3D2B0E;
+    --gold: #C8860A;
+    --pale: #FFF8EC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--char);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--char);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stall-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.35);
+    color: var(--yolk);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 36px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .stall-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--yolk);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-thai {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 90px);
+    font-weight: 900;
+    color: var(--yolk);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-en {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 34px);
+    font-weight: 700;
+    font-style: italic;
+    color: rgba(253,246,227,0.5);
+    margin-top: 8px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(253,246,227,0.65);
+    max-width: 380px;
+    margin-top: 28px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 44px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--yolk);
+    color: var(--char);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 14px 32px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-primary:hover { background: #F0B840; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    padding: 14px 28px;
+    border-radius: 100px;
+    border: 1px solid rgba(253,246,227,0.25);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: rgba(253,246,227,0.6); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 60px;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--yolk);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(253,246,227,0.45);
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  /* ── HERO RIGHT (photo) ── */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    animation: zoomIn 1.2s ease both;
+  }
+
+  @keyframes zoomIn {
+    from { transform: scale(1.08); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .hero-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(26,18,9,0.65) 0%, rgba(26,18,9,0.15) 60%, transparent 100%);
+  }
+
+  .hero-price-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: var(--sizzle);
+    border-radius: 20px;
+    padding: 16px 24px;
+    text-align: center;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+
+  .hero-price-badge .from { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+  .hero-price-badge .amount { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 900; color: white; line-height: 1; }
+  .hero-price-badge .unit { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--yolk);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 18s linear infinite;
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--char);
+    padding: 0 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .marquee-dot {
+    width: 5px; height: 5px;
+    background: var(--smoke);
+    border-radius: 50%;
+    opacity: 0.5;
+    display: inline-block;
+  }
+
+  /* ── PHOTO STRIP ── */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 260px;
+    gap: 3px;
+    background: var(--char);
+  }
+
+  .strip-photo {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .strip-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .strip-photo:hover img { transform: scale(1.07); }
+
+  .strip-photo .strip-label {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,18,9,0.85) 0%, transparent 100%);
+    padding: 28px 16px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cream);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .strip-photo:hover .strip-label { opacity: 1; }
+
+  /* ── MENU ── */
+  .menu-section {
+    background: var(--pale);
+    padding: 100px 80px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 900;
+    color: var(--char);
+    line-height: 1.05;
+    max-width: 480px;
+    margin-bottom: 60px;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .menu-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(26,18,9,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(26,18,9,0.14);
+  }
+
+  .menu-card-img-wrap { overflow: hidden; }
+
+  .menu-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .menu-card:hover .menu-card-img { transform: scale(1.05); }
+
+  .menu-card-body { padding: 20px 22px 22px; }
+
+  .menu-thai {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    color: rgba(26,18,9,0.38);
+    margin-bottom: 3px;
+  }
+
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--char);
+    line-height: 1.2;
+  }
+
+  .menu-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(26,18,9,0.55);
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+
+  .menu-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(26,18,9,0.07);
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sizzle);
+  }
+
+  .price span { font-size: 13px; font-weight: 400; color: rgba(26,18,9,0.35); margin-left: 2px; }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  .badge-pop { background: rgba(232,71,26,0.1); color: var(--sizzle); }
+  .badge-new { background: rgba(200,134,10,0.12); color: var(--gold); }
+  .badge-crispy { background: rgba(26,18,9,0.07); color: rgba(26,18,9,0.5); }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--char);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .about-photo-col {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-photo-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about-photo-col::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 50%, var(--char) 100%);
+  }
+
+  .about-text-col {
+    padding: 80px 80px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .feature-item { display: flex; gap: 20px; align-items: flex-start; }
+
+  .feature-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    border-radius: 12px;
+    background: rgba(245,166,35,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .feature-title { font-weight: 500; font-size: 15px; color: var(--cream); margin-bottom: 4px; }
+  .feature-body { font-size: 13px; font-weight: 300; color: rgba(253,246,227,0.5); line-height: 1.6; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial-section {
+    background: var(--yolk);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(26,18,9,0.12);
+    line-height: 0.5;
+    margin-bottom: 24px;
+  }
+
+  .quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 38px);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--char);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.3;
+  }
+
+  .quote-author { font-size: 13px; color: rgba(26,18,9,0.5); margin-top: 24px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── PHOTO CTA ── */
+  .photo-cta {
+    position: relative;
+    height: 480px;
+    overflow: hidden;
+  }
+
+  .photo-cta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+  }
+
+  .photo-cta-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26,18,9,0.62);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .order-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .order-title em { color: var(--yolk); font-style: normal; }
+  .order-sub { font-size: 15px; font-weight: 300; color: rgba(253,246,227,0.65); max-width: 400px; margin-bottom: 40px; }
+
+  /* ── HOURS ── */
+  .hours-section {
+    background: var(--char);
+    padding: 80px;
+    text-align: center;
+  }
+
+  .order-hours {
+    display: flex;
+    justify-content: center;
+    gap: 64px;
+    margin-top: 48px;
+    align-items: center;
+  }
+
+  .hour-block { text-align: center; }
+  .hour-day { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(253,246,227,0.35); margin-bottom: 6px; }
+  .hour-time { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--yolk); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0A04;
+    padding: 40px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(245,166,35,0.12);
+  }
+
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 900; color: var(--yolk); }
+  .footer-note { font-size: 13px; color: rgba(253,246,227,0.3); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 60vw; }
+    .hero-left { padding: 60px 28px; }
+    .photo-strip { grid-template-columns: repeat(2, 1fr); height: 320px; }
+    .menu-section { padding: 60px 28px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-photo-col { height: 300px; }
+    .about-photo-col::after { display: none; }
+    .about-text-col { padding: 48px 28px; }
+    .testimonial-section { padding: 60px 28px; }
+    .photo-cta { height: 420px; }
+    .hours-section { padding: 60px 28px; }
+    .order-hours { flex-direction: column; gap: 28px; }
+    footer { flex-direction: column; gap: 12px; padding: 28px; text-align: center; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="stall-badge">Open Daily — Fresh & Hot</div>
+    <h1 class="hero-thai">ไข่เจียว</h1>
+    <p class="hero-en">Khai Jiao Omelet House</p>
+    <p class="hero-desc">
+      Golden-edged, fluffy Thai-style omelets made fresh on a blazing hot wok.
+      Simple ingredients, extraordinary flavor — street food perfection.
+    </p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">View Our Menu ↓</a>
+      <a href="#order" class="btn-ghost">How to Order</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">฿40</div>
+        <div class="stat-label">Starting from</div>
+      </div>
+      <div style="width:1px;background:rgba(253,246,227,0.12);"></div>
+      <div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Omelet styles</div>
+      </div>
+      <div style="width:1px;background:rgba(253,246,227,0.12);"></div>
+      <div>
+        <div class="stat-num">5min</div>
+        <div class="stat-label">Wait or less</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Golden crispy omelet hero shot -->
+    <img class="hero-photo"
+      src="https://images.unsplash.com/photo-1510693206972-df098062cb71?w=900&q=85&auto=format&fit=crop"
+      alt="Golden Thai omelet sizzling in a wok"
+      onerror="this.src='https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900&q=80&auto=format&fit=crop'">
+    <div class="hero-photo-overlay"></div>
+    <div class="hero-price-badge">
+      <div class="from">From</div>
+      <div class="amount">฿40</div>
+      <div class="unit">Thai Baht</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Crispy edges <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fluffy center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh daily <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Served hot <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Made to order <span class="marquee-dot"></span></span>
+    <span class="marquee-item">เปิดทุกวัน <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Crispy edges <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fluffy center <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Fresh daily <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Served hot <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Made to order <span class="marquee-dot"></span></span>
+    <span class="marquee-item">เปิดทุกวัน <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ PHOTO STRIP ═══ -->
+<div class="photo-strip">
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=500&q=80&auto=format&fit=crop" alt="Omelet close-up" loading="lazy">
+    <div class="strip-label">Wok-fired daily</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?w=500&q=80&auto=format&fit=crop" alt="Fresh eggs" loading="lazy">
+    <div class="strip-label">Fresh eggs every morning</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&q=80&auto=format&fit=crop" alt="Thai street food" loading="lazy">
+    <div class="strip-label">Authentic Thai flavors</div>
+  </div>
+  <div class="strip-photo">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80&auto=format&fit=crop" alt="Thai food with rice" loading="lazy">
+    <div class="strip-label">With jasmine rice</div>
+  </div>
+</div>
+
+<!-- ═══ MENU ═══ -->
+<section class="menu-section" id="menu">
+  <p class="section-label">Our Menu — เมนู</p>
+  <h2 class="section-title">Every omelet,<br>made to perfection.</h2>
+
+  <div class="menu-grid">
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1510693206972-df098062cb71?w=600&q=80&auto=format&fit=crop"
+          alt="Classic plain Thai omelet" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-thai">ไข่เจียวธรรมดา</p>
+        <p class="menu-name">Classic Plain Omelet</p>
+        <p class="menu-desc">Pure, golden, perfectly crispy edges with a pillowy soft center. The original.</p>
+        <div class="menu-footer">
+          <div class="price">฿40 <span>THB</span></div>
+          <div class="badge badge-pop">Most Loved</div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80&auto=format&fit=crop"
+          alt="Shrimp omelet Thai style" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-thai">ไข่เจียวกุ้ง</p>
+        <p class="menu-name">Shrimp Omelet</p>
+        <p class="menu-desc">Plump, fresh shrimp nestled in a golden egg blanket. Light and flavorful.</p>
+        <div class="menu-footer">
+          <div class="price">฿70 <span>THB</span></div>
+          <div class="badge badge-new">Chef's Pick</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=600&q=80&auto=format&fit=crop"
+          alt="Crab meat omelet" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-thai">ไข่เจียวปู</p>
+        <p class="menu-name">Crab Meat Omelet</p>
+        <p class="menu-desc">Delicate blue crab meat with a whisper of sesame. A true indulgence.</p>
+        <div class="menu-footer">
+          <div class="price">฿80 <span>THB</span></div>
+          <div class="badge badge-new">Premium</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80&auto=format&fit=crop"
+          alt="Extra crispy omelet" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-thai">ไข่เจียวกรอบ</p>
+        <p class="menu-name">Super Crispy Omelet</p>
+        <p class="menu-desc">Deep-fried to an irresistible golden crunch throughout. A Thai street classic.</p>
+        <div class="menu-footer">
+          <div class="price">฿50 <span>THB</span></div>
+          <div class="badge badge-crispy">Extra Crispy</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="menu-card-img-wrap">
+        <img class="menu-card-img"
+          src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80&auto=format&fit=crop"
+          alt="Vegetable omelet" loading="lazy">
+      </div>
+      <div class="menu-card-body">
+        <p class="menu-thai">ไข่เจียวผักรวม</p>
+        <p class="menu-name">Mixed Vegetable Omelet</p>
+        <p class="menu-desc">Colorful garden vegetables in a fluffy, lightly seasoned egg wrap.</p>
+        <div class="menu-footer">
+          <div class="price">฿50 <span>THB</span></div>
+          <div class="badge badge-new">Veggie</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="text-align:center; margin-top:32px; font-size:13px; color:rgba(26,18,9,0.4); font-weight:300;">
+    All omelets served with steamed jasmine rice (+฿15) · Fish sauce & chili condiments provided
+  </p>
+</section>
+
+<!-- ═══ ABOUT / FEATURES ═══ -->
+<section class="about-section">
+  <div class="about-photo-col">
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=85&auto=format&fit=crop"
+      alt="Wok cooking Thai street food" loading="lazy">
+  </div>
+  <div class="about-text-col">
+    <p class="section-label" style="color:var(--yolk);">Our Promise</p>
+    <h2 style="font-family:'Playfair Display',serif; font-size:clamp(28px,3vw,44px); font-weight:900; color:var(--cream); line-height:1.1;">
+      Wok-fired.<br>Every single time.
+    </h2>
+    <ul class="feature-list">
+      <li class="feature-item">
+        <div class="feature-icon">🥚</div>
+        <div>
+          <p class="feature-title">Farm-fresh eggs, daily</p>
+          <p class="feature-body">We source local Thai eggs every morning. No stale stock — ever.</p>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-icon">🔥</div>
+        <div>
+          <p class="feature-title">Extreme wok heat</p>
+          <p class="feature-body">That legendary crispy edge only happens at extreme temperatures. We never compromise.</p>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-icon">🌶️</div>
+        <div>
+          <p class="feature-title">Seasoned your way</p>
+          <p class="feature-body">Mild, spicy, or extra fish sauce — your omelet, your flavor.</p>
+        </div>
+      </li>
+      <li class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <p class="feature-title">Ready in under 5 minutes</p>
+          <p class="feature-body">Quick service without cutting corners. Real street food speed.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIAL ═══ -->
+<section class="testimonial-section">
+  <div class="quote-mark">"</div>
+  <p class="quote-text">
+    The crispiest, most golden khai jiao I've ever had outside of Bangkok.
+    That wok flavor is absolutely unreal.
+  </p>
+  <p class="quote-author">— Nattapong W. · Regular Customer</p>
+</section>
+
+<!-- ═══ BIG PHOTO CTA ═══ -->
+<section class="photo-cta" id="order">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=85&auto=format&fit=crop&crop=center"
+    alt="Beautiful Thai food spread" loading="lazy">
+  <div class="photo-cta-overlay">
+    <h2 class="order-title">Come hungry.<br>Leave <em>happy.</em></h2>
+    <p class="order-sub">Walk up to our stall and order fresh. No reservations, no apps — just great street food.</p>
+    <a href="#menu" class="btn-primary" style="font-size:15px; padding:16px 44px;">See Full Menu ↑</a>
+  </div>
+</section>
+
+<!-- ═══ HOURS ═══ -->
+<section class="hours-section">
+  <p class="section-label" style="color:var(--yolk); text-align:center;">Opening Hours — เวลาเปิด–ปิด</p>
+  <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:900; color:var(--cream); text-align:center;">We're open every day.</h2>
+  <div class="order-hours">
+    <div class="hour-block">
+      <p class="hour-day">Mon – Fri</p>
+      <p class="hour-time">10:00 – 21:00</p>
+    </div>
+    <div style="width:1px; height:48px; background:rgba(245,166,35,0.2);"></div>
+    <div class="hour-block">
+      <p class="hour-day">Saturday</p>
+      <p class="hour-time">09:00 – 22:00</p>
+    </div>
+    <div style="width:1px; height:48px; background:rgba(245,166,35,0.2);"></div>
+    <div class="hour-block">
+      <p class="hour-day">Sunday</p>
+      <p class="hour-time">09:00 – 20:00</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-brand">ไข่เจียว</div>
+  <div class="footer-note">Fresh omelets · Thai street food · Pay in ฿ Thai Baht</div>
+  <div class="footer-note">Made with 🔥 and a very hot wok</div>
+</footer>
+
+</body>
+</html>
